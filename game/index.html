@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kamar 13 — Escape Room</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" aria-label="Kamar 13 escape room">
+  <div id="room">
+    <div class="wallpaper"></div>
+    <div class="moonbeam"></div>
+    <div class="floor"></div>
+    <div class="rug"></div>
+
+    <button class="hotspot" id="hs-window" data-act="window" aria-label="Jendela berjeruji">
+      <span class="window"><span class="moon"></span><i></i><i></i><i></i><i></i></span>
+    </button>
+
+    <button class="hotspot" id="hs-calendar" data-act="calendar" aria-label="Kalender robek di dinding">
+      <span class="calendar"><b>JULI</b><strong>13</strong><small>1978</small><em></em></span>
+    </button>
+
+    <button class="hotspot" id="hs-portrait" data-act="portrait" aria-label="Lukisan tua">
+      <span class="portrait"><span class="face"><i class="eye left"></i><i class="eye right"></i></span></span>
+    </button>
+
+    <button class="hotspot" id="hs-wardrobe" data-act="wardrobe" aria-label="Lemari bergembok">
+      <span class="wardrobe"><span class="ward-door left"></span><span class="ward-door right"></span><span class="padlock" id="padlock">🔒</span><span class="radio-in" id="radioIn">📻</span></span>
+    </button>
+
+    <button class="hotspot" id="hs-bed" data-act="bed" aria-label="Ranjang besi">
+      <span class="bed"><span class="headboard"></span><span class="mattress"></span><span class="blanket"></span><span class="pillow"></span></span>
+    </button>
+
+    <button class="hotspot" id="hs-desk" data-act="desk" aria-label="Meja dan laci">
+      <span class="desk"><span class="lamp"><i></i></span><span class="drawer" id="drawer"><b></b></span><span class="desk-leg l"></span><span class="desk-leg r"></span></span>
+    </button>
+
+    <button class="hotspot" id="hs-safe" data-act="safe" aria-label="Brankas kecil berkeypad">
+      <span class="safe"><span class="safe-dial"></span><span class="safe-pad">▦</span><span class="safe-light" id="safeLight"></span></span>
+    </button>
+
+    <button class="hotspot" id="hs-door" data-act="door" aria-label="Pintu kamar 13">
+      <span class="door" id="doorEl"><span class="door-num">13</span><span class="door-panel p1"></span><span class="door-panel p2"></span><span class="knob"></span><span class="keyhole">🗝</span><span class="door-light"></span></span>
+    </button>
+
+    <div id="darkness"></div>
+    <div id="flashlight"></div>
+
+    <header id="hud">
+      <div class="hud-title">KAMAR <span>13</span></div>
+      <div class="hud-locks" id="locks" title="Kunci yang sudah terbuka">🔒 🔒 🔒</div>
+      <div class="hud-time" id="timer">00:00</div>
+      <button id="btn-hint" class="hud-btn" title="Petunjuk (H)">💡 Petunjuk</button>
+      <button id="btn-mute" class="hud-btn" title="Suara (M)">🔊</button>
+      <button id="btn-restart" class="hud-btn" title="Ulang (R)">↺</button>
+    </header>
+
+    <div id="message" role="status">Kamu terbangun. Pintu terkunci dari luar…</div>
+
+    <nav id="inventory" aria-label="Inventory">
+      <span class="inv-label">TAS</span>
+      <div id="inv-slots"></div>
+      <span class="inv-tip">Klik barang, lalu klik sasarannya · 1–5 pilih · H petunjuk</span>
+    </nav>
+
+    <section id="keypad" class="overlay hidden" aria-label="Keypad brankas">
+      <div class="keypad-box">
+        <h2>BRANKAS KECIL</h2>
+        <p>Masukkan 6 digit. Tanggal apa yang dilingkari di dinding?</p>
+        <div id="keypad-display">_ _ _ _ _ _</div>
+        <div class="keypad-grid"></div>
+        <button class="close-btn" data-close="keypad">Tutup ✕</button>
+      </div>
+    </section>
+
+    <section id="closeup" class="overlay hidden" aria-label="Lihat dekat">
+      <div class="closeup-box">
+        <div id="closeup-art"></div>
+        <h2 id="closeup-title"></h2>
+        <p id="closeup-text"></p>
+        <button class="close-btn" data-close="closeup">Kembali ke kamar ✕</button>
+      </div>
+    </section>
+
+    <section id="title-screen" class="overlay">
+      <div class="title-box">
+        <p class="title-kicker">RUMAH TUA DI UJUNG GANG · TENGAH MALAM</p>
+        <h1>KAMAR <span>13</span></h1>
+        <p class="title-story">Kamu terbangun di kamar yang tidak kamu kenal.<br>
+        Pintu terkunci. Tiga kunci memisahkanmu dari pagi.<br>
+        Petunjuknya tersembunyi di depan mata.</p>
+        <button id="btn-start">🕯&nbsp; BANGUN &amp; CARI JALAN KELUAR</button>
+        <p class="title-how">Klik benda di kamar untuk memeriksa · kumpulkan barang ke TAS<br>
+        Klik barang lalu sasarannya · keypad brankas · H = petunjuk · M = suara</p>
+      </div>
+    </section>
+
+    <section id="win-screen" class="overlay hidden">
+      <div class="title-box">
+        <p class="title-kicker">KUNCI TERAKHIR BERPUTAR… KLIK.</p>
+        <h1 class="win-h">KAMU <span>LOLOS!</span></h1>
+        <p class="title-story" id="win-stats"></p>
+        <button id="btn-again">↺&nbsp; MAIN LAGI</button>
+      </div>
+    </section>
+  </div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
